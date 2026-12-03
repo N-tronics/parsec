@@ -1,0 +1,93 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="task1-usecases" name="Task 1 Use Cases">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- System boundaries -->
+        <mxCell id="b_peer" value="Peer Server" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;verticalAlign=top;align=left;spacingLeft=10;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="180" y="40" width="300" height="390" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_join" value="Joining Client" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;verticalAlign=top;align=left;spacingLeft=10;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="620" y="40" width="300" height="420" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_aux" value="Preparation &amp;amp; Verification" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;verticalAlign=top;align=left;spacingLeft=10;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="180" y="520" width="840" height="150" as="geometry"/>
+        </mxCell>
+
+        <!-- Actors -->
+        <mxCell id="a_peerop" value="Peer Operator" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1">
+          <mxGeometry x="60" y="200" width="30" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_join" value="Joiner Operator" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1">
+          <mxGeometry x="980" y="150" width="30" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_pub" value="Publisher" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1">
+          <mxGeometry x="60" y="570" width="30" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_dev" value="Developer / CI" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1">
+          <mxGeometry x="595" y="720" width="30" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Peer Server use cases -->
+        <mxCell id="u1" value="Start peer server" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="230" y="120" width="200" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="u2" value="Serve chunk request" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="230" y="230" width="200" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="u3" value="Stop peer server" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="230" y="340" width="200" height="55" as="geometry"/>
+        </mxCell>
+
+        <!-- Joining Client use cases -->
+        <mxCell id="j1" value="Load manifest" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="670" y="80" width="200" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="j2" value="Fetch all chunks" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="670" y="155" width="200" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="j3" value="Fetch chunk from a peer" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="670" y="230" width="200" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="j4" value="Reassemble file" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="670" y="305" width="200" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="j5" value="Write output file" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="670" y="380" width="200" height="55" as="geometry"/>
+        </mxCell>
+
+        <!-- Preparation & Verification use cases -->
+        <mxCell id="x1" value="Prepare file &amp;amp; manifest" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="570" width="170" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="x2" value="Run quality gate" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="410" y="570" width="170" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="x3" value="Run unit &amp;amp; integration tests" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="620" y="570" width="170" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="x4" value="Compare output with original" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="830" y="570" width="170" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Associations: actors to use cases -->
+        <mxCell id="e1" style="endArrow=none;html=1;" edge="1" parent="1" source="a_peerop" target="u1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" style="endArrow=none;html=1;" edge="1" parent="1" source="a_peerop" target="u3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" style="endArrow=none;html=1;" edge="1" parent="1" source="a_join" target="j1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" style="endArrow=none;html=1;" edge="1" parent="1" source="a_join" target="j2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" style="endArrow=none;html=1;" edge="1" parent="1" source="a_pub" target="x1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" style="endArrow=none;html=1;" edge="1" parent="1" source="a_dev" target="x2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e7" style="endArrow=none;html=1;" edge="1" parent="1" source="a_dev" target="x3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e8" style="endArrow=none;html=1;" edge="1" parent="1" source="a_dev" target="x4"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- Include relationship -->
+        <mxCell id="i1" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" style="endArrow=open;endSize=8;dashed=1;html=1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="j2" target="j3"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- Cross-system interaction -->
+        <mxCell id="c1" value="requests chunk" style="endArrow=open;endSize=8;dashed=1;html=1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="j3" target="u2"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

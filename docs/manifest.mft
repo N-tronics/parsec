@@ -1,0 +1,31 @@
+# defines a commented line.
+
+# v1: Ignores chunk hashes; v2: enforces chunk hash checks
+<u8: manifest version>
+
+# max length 32chars
+<u8: name length>;<file name>
+<u32: file size>
+
+<u8: number of peers>;<ip0:port0>;<ip1:port1>;...;<ipn-1:portn-1>
+<u16: number of chunks>;<u16: size of each chunk>;<u16: size of last chunk>
+
+<hash algorithm>
+<hash of entire file>
+# Blank fields in v1.
+<hash of chunk0>
+<hash of chunk1>
+...
+<hash of chunkm-1>
+
+# Sanity checks for v1:
+# 1. 1 char <= file name length <= 32 chars && name field has exactly file length chars
+# 2. file name cannot start with a '#'
+# 3. 1B <= file size <=2^32B
+# 4. 1 <= number of peers <= 255
+# 5. 1 <= number of chunks, chunk size <= 65535
+# 6. 1B <= last chunk size <= 65535B
+# 7. file size = (m - 1) * chunk size + last chunk size
+# 8. All ip address must be IPv4 DDN and ports <= 65535
+# 9. CRLF and LF both are accepted. Empty lines are ignored. Lone \r is invaild
+# 10. Whitespace between fields and leading whitespaces in a line are treated as invalid.
